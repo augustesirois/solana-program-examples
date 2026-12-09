@@ -4,6 +4,18 @@ All notable changes to this repository are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [2026-12-09] - Lean proofs for the escrow
+
+- `finance/escrow/lean-proofs/` is a Lean 4 model of the escrow's handlers, written from
+  `finance/escrow/anchor/`, with theorems about any sequence of `make_offer`, `take_offer` and
+  `cancel_offer` calls and token transfers, across any number of offers: no run creates or
+  destroys a token; every open offer's vault holds at least what its maker deposited; only a take
+  or the maker's cancel closes an offer; a successful take pays the taker at least
+  `minimum_token_a_out` for at most `maximum_token_b_in`, even after the maker cancels and
+  re-makes the offer; and the maker's cancel always succeeds while their token-A ATA exists.
+  `#guard` checks replay the Anchor tests' outcomes on the model.
+- The `lean.yml` workflow builds it alongside the token swap's.
+
 ## [2026-12-09] - Lean proofs for the token swap
 
 - `finance/token-swap/lean-proofs/` is a Lean 4 model of the token swap's handlers, written from
